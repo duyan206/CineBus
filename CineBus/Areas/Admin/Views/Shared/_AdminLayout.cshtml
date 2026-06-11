@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Cine Bus</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: var(--color-navy);
+            color: var(--color-white);
+        }
+        .sidebar a {
+            color: var(--color-slate-light);
+            padding: 10px 15px;
+            display: block;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            color: var(--color-gold);
+            background-color: rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body class="admin-body">
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar p-3" style="width: 250px;">
+            <div class="mb-4 text-center">
+                <h4 class="text-white"><i class="fa-solid fa-bus text-warning"></i> CINE BUS</h4>
+                <small class="text-muted">Admin Panel</small>
+            </div>
+            <div class="nav flex-column">
+                <a href="/Admin/Dashboard" class="active"><i class="fa-solid fa-chart-line me-2"></i> Tổng quan</a>
+                <a href="/Admin/Bookings"><i class="fa-solid fa-ticket me-2"></i> Quản lý Hóa đơn</a>
+                <a href="/Admin/Trips"><i class="fa-solid fa-calendar-days me-2"></i> Lịch chạy (Trips)</a>
+                <a href="/Admin/Routes"><i class="fa-solid fa-route me-2"></i> Tuyến đường</a>
+                <a href="/Admin/Buses"><i class="fa-solid fa-van-shuttle me-2"></i> Phương tiện</a>
+                <hr class="border-secondary" />
+                <a href="/"><i class="fa-solid fa-earth-americas me-2"></i> Về trang Khách</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="d-flex justify-content-between align-items-center mb-4 admin-card p-3">
+                <h5 class="mb-0">@ViewData["Title"]</h5>
+                <div>
+                    <span class="me-3"><i class="fa-regular fa-bell"></i></span>
+                    <span class="fw-bold">Admin User</span>
+                </div>
+            </header>
+            
+            <div class="container-fluid p-0">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

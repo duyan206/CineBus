@@ -1,0 +1,195 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+    var provinces = ViewBag.Provinces as List<CineBus.Models.Province> ?? new List<CineBus.Models.Province>();
+}
+
+<!-- Hero Section -->
+<div class="position-relative w-100" style="height: 600px; overflow: hidden; margin-top: -80px;">
+    <!-- Banner Image (Placeholder for Vietnamese scenic route like Ha Long or Sapa) -->
+    <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?q=80&w=2000&auto=format&fit=crop" 
+         class="w-100 h-100 object-fit-cover" alt="Vietnam Scenic Banner" style="filter: brightness(0.6);" />
+    
+    <!-- Search Widget overlay -->
+    <div class="position-absolute top-50 start-50 translate-middle w-100 px-3" style="max-width: 900px;">
+        <div class="text-center text-white mb-4">
+            <h1 class="display-4 fw-bold mb-3" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);" data-i18n="hero_title">Hành trình Đẳng cấp & Thư giãn</h1>
+            <p class="lead" data-i18n="hero_subtitle">Trải nghiệm không gian rạp phim trên từng dặm đường cùng Cine Bus</p>
+        </div>
+
+        <div class="glass-panel p-4 shadow-lg">
+            <form asp-controller="Booking" asp-action="Search" method="get">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label text-white fw-semibold small" data-i18n="departure">Điểm đi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-white"><i class="fa-solid fa-location-dot"></i></span>
+                            <select name="departureId" class="form-select form-control-custom border-start-0 ps-0" required>
+                                <option value="" selected disabled data-i18n="select_departure">Chọn điểm đi...</option>
+                                @foreach (var p in provinces)
+                                {
+                                    <option value="@p.Id">@p.ProvinceName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label text-white fw-semibold small" data-i18n="arrival">Điểm đến</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-white"><i class="fa-solid fa-location-crosshairs"></i></span>
+                            <select name="arrivalId" class="form-select form-control-custom border-start-0 ps-0" required>
+                                <option value="" selected disabled data-i18n="select_arrival">Chọn điểm đến...</option>
+                                @foreach (var p in provinces)
+                                {
+                                    <option value="@p.Id">@p.ProvinceName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label text-white fw-semibold small" data-i18n="dep_date">Ngày khởi hành</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-white"><i class="fa-regular fa-calendar"></i></span>
+                            <!-- HTML5 Datepicker -->
+                            <input type="date" name="date" class="form-control form-control-custom border-start-0 ps-0" required />
+                        </div>
+                        <small class="text-warning mt-1 d-block"><i class="fa-solid fa-moon"></i> <span data-i18n="lunar_support">Hỗ trợ tra cứu ngày Âm lịch</span></small>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-gold btn-lg px-5 w-100 shadow-lg fs-5">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i> <span data-i18n="search_btn">TÌM CHUYẾN XE</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@inject CineBus.Data.CineBusDbProContext DbContext
+
+<!-- Popular Routes Section -->
+<div class="container-fluid py-5 mt-5 px-4">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-white mb-3" data-i18n="popular_title">Tuyển Tập Hành Trình Yêu Thích</h2>
+        <p class="text-white-50 fs-5">Khám phá Việt Nam qua những cung đường đẹp nhất cùng Cine Bus</p>
+    </div>
+    @{
+        var mockDestinations = new List<(string start, string end, int depId, int arrId, string image, int price, string desc)> {
+            ("Hà Nội", "Sapa", 1, 2, "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80", 350000, "Trải nghiệm khoang giường nằm đôi cực chill, ngắm đèo sương mù Tây Bắc."),
+            ("Sài Gòn", "Đà Lạt", 3, 4, "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80", 450000, "Chuyến xe đêm đầy thư giãn với tai nghe chống ồn, thức giấc giữa mây ngàn."),
+            ("Đà Nẵng", "Huế", 5, 6, "https://images.unsplash.com/photo-1559508551-44bff1de756b?w=800&q=80", 180000, "Xuyên đèo Hải Vân ngắm cảnh biển tuyệt đẹp để đến với cố đô."),
+            ("Hà Nội", "Hạ Long", 1, 7, "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800&q=80", 250000, "Limousine siêu tốc 9 chỗ, kết nối trực tiếp cao tốc trong 2.5 giờ."),
+            ("Sài Gòn", "Nha Trang", 3, 9, "https://images.unsplash.com/photo-1581007871115-f14bc016e0a4?w=800&q=80", 400000, "Xe giường nằm cao cấp mang bạn đến với thành phố biển vẫy gọi."),
+            ("Sapa", "Hà Nội", 2, 1, "https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=800&q=80", 350000, "Trở về thủ đô nhanh chóng sau kỳ nghỉ dưỡng trên mây."),
+            ("Đà Lạt", "Sài Gòn", 4, 3, "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80", 450000, "Nạp lại năng lượng sau chuyến đi trốn nóng cuối tuần."),
+            ("Huế", "Đà Nẵng", 6, 5, "https://images.unsplash.com/photo-1559508551-44bff1de756b?w=800&q=80", 180000, "Hành trình di sản nối liền hai thành phố thơ mộng."),
+            ("Hạ Long", "Hà Nội", 7, 1, "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800&q=80", 250000, "Khởi hành liên tục mỗi giờ, kết nối sân bay và nội thành."),
+            ("Nha Trang", "Sài Gòn", 9, 3, "https://images.unsplash.com/photo-1581007871115-f14bc016e0a4?w=800&q=80", 400000, "Tạm biệt thành phố biển trên chiếc phi cơ mặt đất êm ái.")
+        };
+    }
+    
+    <style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 260px;
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .bento-card {
+            border-radius: 1.25rem;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--color-navy-light);
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        /* 12-item repeating artistic pattern perfectly balances the layout */
+        /* Block A */
+        .bento-card:nth-child(12n + 1) { grid-column: span 2; grid-row: span 2; } 
+        .bento-card:nth-child(12n + 2) { grid-column: span 2; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 3) { grid-column: span 1; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 4) { grid-column: span 1; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 5) { grid-column: span 2; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 6) { grid-column: span 2; grid-row: span 1; } 
+        /* Block B */
+        .bento-card:nth-child(12n + 7) { grid-column: span 1; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 8) { grid-column: span 1; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 9) { grid-column: span 2; grid-row: span 2; } 
+        .bento-card:nth-child(12n + 10) { grid-column: span 2; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 11) { grid-column: span 2; grid-row: span 1; } 
+        .bento-card:nth-child(12n + 12) { grid-column: span 2; grid-row: span 1; } 
+
+        .bento-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            opacity: 0.85;
+        }
+        .bento-card:hover img {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+        .bento-overlay {
+            background: linear-gradient(to top, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.5) 45%, transparent 100%);
+            transition: all 0.4s ease;
+        }
+        .bento-card:hover .bento-overlay {
+            background: linear-gradient(to top, rgba(10, 25, 47, 0.98) 0%, rgba(10, 25, 47, 0.7) 60%, rgba(10, 25, 47, 0.2) 100%);
+        }
+        
+        .bento-title {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 992px) {
+            .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 240px; }
+            .bento-card:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+            .bento-card:nth-child(4n + 1) { grid-column: span 2; grid-row: span 2; }
+            .bento-card:nth-child(4n + 4) { grid-column: span 2; grid-row: span 1; }
+        }
+        @@media (max-width: 576px) {
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+            .bento-card:nth-child(n) { grid-column: span 1 !important; grid-row: span 1 !important; }
+        }
+    </style>
+
+    <div class="bento-grid">
+        @for (int i = 0; i < 10; i++)
+        {
+            var item = mockDestinations[i];
+            var tripDate = DbContext.Trips
+                            .Where(t => t.Route.DepartureStation.ProvinceId == item.depId && t.Route.ArrivalStation.ProvinceId == item.arrId)
+                            .OrderBy(t => t.DepartureDate)
+                            .Select(t => t.DepartureDate)
+                            .FirstOrDefault();
+            var dateStr = tripDate != default(DateOnly) ? tripDate.ToString("yyyy-MM-dd") : DateTime.Now.ToString("yyyy-MM-dd");
+            
+            <div class="bento-card">
+                <img src="@item.image" alt="@item.start - @item.end">
+                <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-4">
+                    <h4 class="fw-bold text-white mb-2 bento-title">
+                        @item.start <i class="fa-solid fa-arrow-right mx-2 text-gold" style="font-size: 0.8em;"></i> @item.end
+                    </h4>
+                    
+                    @if(i % 12 == 0 || i % 12 == 8) {
+                        <!-- Only show description on the large 2x2 cards for cleaner look -->
+                        <p class="text-white-50 mb-4 fs-6" style="text-shadow: 0 1px 3px rgba(0,0,0,0.9); line-height: 1.6;">@item.desc</p>
+                    }
+
+                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top border-secondary border-opacity-25">
+                        <span class="fw-bold text-gold fs-5" style="text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Từ @item.price.ToString("N0")đ</span>
+                        <a href="/Booking/Search?departureId=@item.depId&arrivalId=@item.arrId&date=@dateStr" class="btn btn-gold px-3 rounded-pill fw-bold shadow-sm" style="transition: all 0.3s; padding-top: 8px; padding-bottom: 8px;">
+                            Đặt vé ngay <i class="fa-solid fa-chevron-right ms-1 small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,103 @@
+@model CineBus.Models.Trip
+@{
+    ViewData["Title"] = "Thanh toán";
+    var selectedSeats = ViewBag.SelectedSeats as List<string>;
+    var totalAmount = selectedSeats.Count * Model.ActualPrice;
+}
+
+<div class="container py-5 mt-5">
+    <div class="row">
+        <!-- Form Thông tin & Thanh toán -->
+        <div class="col-md-8">
+            <h4 class="fw-bold mb-4">Thông tin hành khách</h4>
+            <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+                <form asp-action="ProcessBooking" method="post" id="processBookingForm">
+                    <input type="hidden" name="tripId" value="@Model.Id" />
+                    <input type="hidden" name="selectedSeats" value="@string.Join(",", selectedSeats)" />
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-custom" name="guestName" required placeholder="Nhập tên của bạn">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control form-control-custom" name="guestPhone" required placeholder="Nhập số điện thoại">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control form-control-custom" name="guestEmail" placeholder="Để nhận vé điện tử">
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" name="sendZalo" value="true" id="sendZalo" checked>
+                                <label class="form-check-label text-primary fw-semibold" for="sendZalo">
+                                    <i class="fa-solid fa-comment-dots"></i> Gửi thông tin vé qua Zalo (Khuyên dùng)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold mb-3 mt-4">Điểm đón / trả dự kiến</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Điểm đón (Gợi ý)</label>
+                            <input type="text" class="form-control form-control-custom" name="pickup" placeholder="VD: Ngã 4 Sở, Bến xe...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Điểm trả (Gợi ý)</label>
+                            <input type="text" class="form-control form-control-custom" name="dropoff" placeholder="VD: Khách sạn ở Sapa...">
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <h4 class="fw-bold mb-4 mt-5">Phương thức thanh toán</h4>
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <div class="list-group list-group-flush">
+                    <label class="list-group-item d-flex gap-3 align-items-center py-3 px-0 border-0">
+                        <input class="form-check-input flex-shrink-0 fs-4" type="radio" name="paymentMethod" value="vietqr" checked>
+                        <span class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-qrcode fs-2 text-primary"></i>
+                            <span>
+                                <strong>Chuyển khoản VietQR</strong><br>
+                                <small class="text-muted">Quét mã QR bằng ứng dụng ngân hàng, tự động nhập số tiền.</small>
+                            </span>
+                        </span>
+                    </label>
+                    <label class="list-group-item d-flex gap-3 align-items-center py-3 px-0 border-0 border-top">
+                        <input class="form-check-input flex-shrink-0 fs-4" type="radio" name="paymentMethod" value="momo">
+                        <span class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-wallet fs-2 text-danger"></i>
+                            <span>
+                                <strong>Ví MoMo</strong><br>
+                                <small class="text-muted">Thanh toán nhanh chóng qua ứng dụng MoMo.</small>
+                            </span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Tóm tắt -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4 sticky-top" style="top: 20px;">
+                <h5 class="fw-bold mb-4">Chi tiết đặt chỗ</h5>
+                <p><strong>Tuyến xe:</strong><br> @Model.Route.DepartureStation.Province.ProvinceName <i class="fa-solid fa-arrow-right text-warning mx-1"></i> @Model.Route.ArrivalStation.Province.ProvinceName</p>
+                <p><strong>Khởi hành:</strong><br> @Model.DepartureTime.ToString("HH:mm") ngày @Model.DepartureDate.ToString("dd/MM/yyyy")</p>
+                <p><strong>Biển số xe:</strong><br> @Model.Bus.BusNumber (@Model.Bus.BusType.Name)</p>
+                <p><strong>Số lượng ghế:</strong> @selectedSeats.Count</p>
+                <p><strong>Mã ghế:</strong> @string.Join(", ", selectedSeats)</p>
+                <hr />
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="fs-5 fw-bold">Tổng thanh toán:</span>
+                    <span class="fs-3 fw-bold text-danger">@totalAmount.ToString("N0")đ</span>
+                </div>
+                
+                <button type="button" onclick="document.getElementById('processBookingForm').submit();" class="btn btn-gold w-100 py-3 fs-5">
+                    Xác nhận & Thanh toán
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

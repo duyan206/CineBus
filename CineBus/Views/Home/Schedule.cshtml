@@ -1,0 +1,42 @@
+@model IEnumerable<CineBus.Models.Route>
+
+@{
+    ViewData["Title"] = "Lịch trình chuyến xe";
+}
+
+<div class="container py-5 mt-5">
+    <h2 class="text-center mb-5 fw-bold text-white">Lịch Trình Tuyến Đường Cine Bus</h2>
+    
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6">
+                <div class="card bg-navy border-secondary shadow-sm rounded-4 h-100">
+                    <div class="card-body">
+                        <h4 class="fw-bold text-gold mb-3">
+                            @item.DepartureStation?.Province?.ProvinceName <i class="fa-solid fa-arrow-right mx-2 text-white"></i> @item.ArrivalStation?.Province?.ProvinceName
+                        </h4>
+                        
+                        <div class="row text-white-50 mb-3">
+                            <div class="col-6">
+                                <p class="mb-1"><i class="fa-regular fa-clock me-2"></i> @item.DurationEstimated.ToString("HH'h'mm'm'")</p>
+                                <p class="mb-1"><i class="fa-solid fa-road me-2"></i> @item.DistanceKm km</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-1 fw-bold text-danger"><i class="fa-solid fa-money-bill me-2"></i> @item.BasePrice.ToString("N0") đ</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <a asp-controller="Booking" asp-action="Search" 
+                               asp-route-departureId="@item.DepartureStation?.ProvinceId" 
+                               asp-route-arrivalId="@item.ArrivalStation?.ProvinceId" 
+                               asp-route-date="@DateTime.Now.ToString("yyyy-MM-dd")" 
+                               class="btn btn-outline-gold w-100">Tìm vé ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

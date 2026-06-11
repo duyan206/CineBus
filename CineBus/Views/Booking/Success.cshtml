@@ -1,0 +1,93 @@
+@model CineBus.Models.Booking
+@{
+    ViewData["Title"] = "Đặt vé thành công";
+    var firstItem = Model.BookingItems.FirstOrDefault();
+    var routeStr = firstItem != null ? $"{firstItem.Trip.Route.DepartureStation.Province.ProvinceName} - {firstItem.Trip.Route.ArrivalStation.Province.ProvinceName}" : "";
+    var seats = string.Join(", ", Model.BookingItems.Select(b => b.SeatCode));
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card shadow border-0 rounded-4 p-5 text-dark">
+                <div class="mb-4">
+                    @if (Model.BookingStatus == "Chờ thanh toán" || Model.BookingStatus == "Giữ chỗ")
+                    {
+                        <i class="fa-solid fa-clock-rotate-left text-warning" style="font-size: 80px;"></i>
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-circle-check text-success" style="font-size: 80px;"></i>
+                    }
+                </div>
+                <h2 class="fw-bold mb-3">
+                    @(Model.BookingStatus == "Chờ thanh toán" || Model.BookingStatus == "Giữ chỗ" ? "Vui lòng thanh toán để hoàn tất" : "Đặt vé thành công!")
+                </h2>
+                <p class="text-secondary fs-5 mb-5">
+                    @if (Model.BookingStatus == "Chờ thanh toán" || Model.BookingStatus == "Giữ chỗ")
+                    {
+                        <span>Đơn hàng đang ở trạng thái <strong class="text-warning">Chờ thanh toán</strong>. Mã đơn: <strong class="text-navy">#CB@(Model.Id.ToString("D5"))</strong></span>
+                    }
+                    else
+                    {
+                        <span>Mã đơn hàng của bạn là: <strong class="text-navy">#CB@(Model.Id.ToString("D5"))</strong></span>
+                    }
+                </p>
+
+                <div class="row text-start bg-light p-4 rounded-4 mb-4 border">
+                    <div class="col-md-6 mb-3">
+                        <small class="text-secondary d-block">Hành khách</small>
+                        <strong class="fs-5 text-navy">@Model.GuestName</strong>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <small class="text-secondary d-block">Số điện thoại</small>
+                        <strong class="fs-5 text-navy">@Model.GuestPhone</strong>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <small class="text-secondary d-block">Tuyến đường</small>
+                        <strong class="fs-5 text-navy">@routeStr</strong>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <small class="text-secondary d-block">Mã ghế</small>
+                        <strong class="text-gold fs-5">@seats</strong>
+                    </div>
+                    <div class="col-md-12 border-top pt-3 mt-2 d-flex justify-content-between align-items-center">
+                        <span class="fs-5 fw-bold text-navy">Tổng thanh toán:</span>
+                        <span class="fs-3 fw-bold text-danger">@Model.TotalAmount.ToString("N0")đ</span>
+                    </div>
+                </div>
+
+                @if (Model.BookingStatus == "Chờ thanh toán" || Model.BookingStatus == "Giữ chỗ")
+                {
+                    <div class="p-4 border rounded-4 border-primary bg-light position-relative text-dark">
+                        <div class="position-absolute top-0 start-50 translate-middle bg-primary text-white px-3 py-1 rounded-pill fw-bold small">
+                            HƯỚNG DẪN THANH TOÁN
+                        </div>
+                        <h5 class="fw-bold mt-2">Quét mã VietQR để thanh toán</h5>
+                        <p class="text-muted small mb-4">Mở ứng dụng ngân hàng và quét mã để thanh toán tự động. Giao dịch sẽ được xác nhận trong vài giây.</p>
+                        
+                        <img src="https://img.vietqr.io/image/techcombank-22020688889-compact2.jpg?amount=@Model.TotalAmount&addInfo=Thanh%20toan%20ve%20CineBus%20don%20hang%20@Model.Id&accountName=LE%20DUY%20AN" 
+                             alt="VietQR" class="img-fluid rounded border p-2 bg-white" style="max-width: 250px;" />
+                             
+                        <div class="mt-3 text-center mb-4">
+                            <strong class="d-block text-navy">LÊ DUY AN</strong>
+                            <small class="text-secondary">Techcombank - 22020688889</small>
+                        </div>
+                        
+                        <a href="/" class="btn btn-outline-navy">Thanh toán sau (Về trang chủ)</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-success mt-4">
+                        <i class="fa-solid fa-check-circle me-2"></i> Vé của bạn đã được thanh toán và xác nhận thành công. Chúng tôi sẽ gửi thông tin chi tiết qua email và SMS.
+                    </div>
+                    <div class="mt-4">
+                        <a href="/" class="btn btn-outline-navy">Về trang chủ</a>
+                        <button class="btn btn-gold ms-2" onclick="alert('Tính năng in vé PDF sẽ được ra mắt sớm!')"><i class="fa-solid fa-print me-2"></i> In vé</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

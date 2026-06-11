@@ -1,0 +1,191 @@
+/* 
+    Cine Bus - Core Design System 
+    Theme: Dark Navy Blue & Copper Gold 
+*/
+
+:root {
+    /* Brand Colors */
+    --color-navy: #0A192F;
+    --color-navy-light: #112240;
+    --color-navy-lighter: #233554;
+    --color-gold: #D4AF37;
+    --color-gold-hover: #F1D570;
+    --color-gold-dark: #B8860B;
+    
+    /* Neutral Colors */
+    --color-white: #E6F1FF;
+    --color-slate: #8892B0;
+    --color-slate-light: #A8B2D1;
+    --color-bg: #020C1B;
+
+    /* Semantic Colors */
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+
+    /* Admin Colors (Light Mode) */
+    --admin-bg: #F3F4F6;
+    --admin-card: #FFFFFF;
+    --admin-text: #1F2937;
+    --admin-text-light: #6B7280;
+    --admin-border: #E5E7EB;
+    
+    /* Shadows & Transitions */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.2);
+    --shadow-gold: 0 0 15px rgba(212, 175, 55, 0.4);
+    --transition: all 0.3s ease-in-out;
+
+    /* Override Bootstrap Fonts */
+    --bs-font-sans-serif: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    --bs-body-font-family: var(--bs-font-sans-serif) !important;
+}
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-slate);
+    font-family: var(--bs-font-sans-serif) !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+a {
+    color: var(--color-gold);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--color-gold-hover);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: rgba(17, 34, 64, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+/* Theme Utilities */
+.bg-navy {
+    background-color: var(--color-navy) !important;
+}
+
+.text-gold {
+    color: var(--color-gold) !important;
+}
+
+.card {
+    background-color: var(--color-navy-light);
+    color: var(--color-white);
+}
+
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
+    color: var(--color-white);
+}
+
+.card .text-muted {
+    color: var(--color-slate-light) !important;
+}
+
+/* Buttons */
+.btn-gold {
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+    color: var(--color-bg);
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+    color: var(--color-navy);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    border: 2px solid var(--color-gold);
+    color: var(--color-gold);
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 8px 22px;
+    transition: var(--transition);
+}
+
+.btn-outline-gold:hover {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--color-gold-hover);
+}
+
+/* Dong Son Pattern Background */
+.bg-dong-son {
+    background-image: url('/images/dong-son-pattern.png');
+    background-size: 400px;
+    background-repeat: repeat;
+    background-blend-mode: overlay;
+    background-color: var(--color-navy);
+    opacity: 0.9;
+}
+
+/* Custom Inputs */
+.form-control-custom {
+    background-color: var(--color-navy-light);
+    border: 1px solid var(--color-navy-lighter);
+    color: var(--color-white);
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: var(--transition);
+}
+
+.form-control-custom:focus {
+    background-color: var(--color-navy-lighter);
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    outline: none;
+    color: var(--color-white);
+}
+
+.form-control-custom::placeholder {
+    color: var(--color-slate-light);
+}
+
+/* Admin Styles overrides */
+body.admin-body {
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+}
+
+body.admin-body h1, body.admin-body h2, body.admin-body h3, 
+body.admin-body h4, body.admin-body h5, body.admin-body h6 {
+    color: var(--admin-text);
+}
+
+.admin-card {
+    background: var(--admin-card);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--admin-border);
+}

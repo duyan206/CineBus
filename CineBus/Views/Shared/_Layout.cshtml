@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cine Bus</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CineBus.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-transparent position-absolute w-100 z-3" style="top:0;">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-white fs-3" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-bus" style="color: var(--color-gold);"></i> CINE BUS
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                    <ul class="navbar-nav fw-semibold align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-white mx-2" asp-area="" asp-controller="Home" asp-action="Index" data-i18n="nav_home">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white mx-2" asp-area="" asp-controller="Home" asp-action="Schedule" data-i18n="nav_schedule">Lịch trình</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white mx-2" asp-area="" asp-controller="Booking" asp-action="Search" asp-route-departureId="1" asp-route-arrivalId="2" asp-route-date="@DateTime.Now.ToString("yyyy-MM-dd")" data-i18n="nav_search">Tra cứu vé</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white mx-2" asp-area="" asp-controller="Home" asp-action="Offers" data-i18n="nav_offers">Ưu đãi</a>
+                        </li>
+                        <li class="nav-item ms-3 border-start ps-3 dropdown">
+                            <a class="text-white text-decoration-none dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" width="24" class="rounded me-1" alt="VN" id="currentFlag"> <span id="currentLang">VN</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark bg-navy">
+                                <li><a class="dropdown-item" href="#" onclick="changeLang(event, 'VN', 'https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg')"><img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg" width="20" class="me-2"> Tiếng Việt</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="changeLang(event, 'EN', 'https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg')"><img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" width="20" class="me-2"> English</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1 pb-3">
+        @RenderBody()
+    </main>
+
+    <!-- Footer with Dong Son Pattern -->
+    <footer class="footer mt-auto py-5 bg-dong-son text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="fw-bold"><i class="fa-solid fa-bus text-warning"></i> CINE BUS</h4>
+                    <p class="text-white-50 mt-3" data-i18n="footer_desc">Hệ thống xe giường nằm cao cấp & Limousine liên tỉnh mang phong cách rạp phim. Trải nghiệm hành trình thư giãn và sang trọng.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--color-gold);" data-i18n="footer_contact">Liên hệ</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li><i class="fa-solid fa-phone me-2"></i> 1900 1234</li>
+                        <li><i class="fa-solid fa-envelope me-2"></i> support@cinebus.vn</li>
+                        <li><i class="fa-solid fa-location-dot me-2"></i> 123 Đường Điện Biên Phủ, Hà Nội</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--color-gold);" data-i18n="footer_connect">Kết nối</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-light rounded-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-light rounded-circle"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="btn btn-outline-light rounded-circle"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-sm btn-outline-secondary" data-i18n="footer_admin">Quản trị viên</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-white-50 border-top border-secondary pt-4 mt-2" data-i18n="footer_rights">
+                &copy; 2026 - Cine Bus Vietnam. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        function changeLang(e, lang, flagUrl) {
+            e.preventDefault();
+            document.getElementById('currentLang').innerText = lang;
+            document.getElementById('currentFlag').src = flagUrl;
+            localStorage.setItem('lang', lang);
+            localStorage.setItem('flag', flagUrl);
+            if (typeof applyTranslation === 'function') {
+                applyTranslation(lang);
+            }
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
